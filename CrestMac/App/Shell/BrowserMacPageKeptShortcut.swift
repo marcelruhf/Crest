@@ -64,7 +64,7 @@ final class BrowserMacPageKeptShortcut {
         press = pressed
         let window = event.window
         if BrowserMacCommand.of(command)?.managesPalette == true {
-            BrowserCommandPaletteTypeahead.awaitPage(in: window)
+            BrowserCommandPaletteTypeahead.awaitPage(for: event)
         }
         Task { [weak self] in
             try? await Task.sleep(for: Self.hintDelay)
